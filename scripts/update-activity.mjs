@@ -1,0 +1,123 @@
+/**
+ * Rewrites src/data/december-activity.ts from the files on disk: for each day of December 2026, which
+ * projects had files changed that day, and how many.
+ *
+ *   npm run activity
+ *
+ * It walks the project folders listed in PROJECTS (inside the "code claude" folder, one level above this
+ * site), skips build output and dependencies, and groups every file by the day it was last changed.
+ * A file changed on two days only counts on the later one: the disk keeps no history.
+ */
+
+import { opendir, stat, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const YEAR = 2026;
+const MONTH = 12; // December
+const DAYS_IN_MONTH = new Date(YEAR, MONTH, 0).getDate();
+
+// The "code claude" folder, which holds every project
+const ROOT = path.resolve(fileURLToPath(import.meta.url), "../../..");
+const OUTPUT = path.resolve(fileURLToPath(import.meta.url), "../../src/data/december-activity.ts");
+
+// Project name on the chart -> its folders or files, relative to ROOT. Projects left out on purpose
+// (claude-website, hydra-lite, studi_kasus_15, dokumentasi, ...) are simply not listed.
+const PROJECTS = {
+  DormWise: ["proyek_dormwise", "dormwise ringkas", "data-tes-dormwise", "proyek-baru"],
+  "Smart Store": ["smart-store"],
+  Kosku: ["belanti-putri", "belanti-putri.zip"],
+  "Traffic light": ["Project", "Laporan_Lampu_Lalu_Lintas_4_Arah.docx"],
+  "This portfolio": ["portofolio"],
+};
+
+// Folders never walked: dependencies, build output, version control, editor state
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".next", ".git", ".cache", ".turbo", ".vercel", ".claude", "coverage"]);
+// Files that change on their own or would count the script itself
+const SKIP_FILES = [/\.tsbuildinfo$/, /december-activity\.ts$/];
+
+/** Every file under a folder (or the path itself if it is a file), skipping SKIP_DIRS */
+async function* walk(target) {
+  let info;
+  try {
+    info = await stat(target);
+  } catch {
+    console.warn(`  (not found, skipped) ${path.relative(ROOT, target)}`);
+    return;
+  }
+  if (info.isFile()) {
+    yield { file: target, mtime: info.mtime };
+    return;
+  }
+  for await (const entry of await opendir(target)) {
+    const full = path.join(target, entry.name);
+    if (entry.isDirectory()) {
+      if (!SKIP_DIRS.has(entry.name)) yield* walk(full);
+    } else if (entry.isFile() && !SKIP_FILES.some((re) => re.test(entry.name))) {
+      try {
+        yield { file: full, mtime: (await stat(full)).mtime };
+      } catch {
+        // A file removed while walking: nothing to count
+      }
+    }
+  }
+}
+
+const started = Date.now();
+/** day -> project -> files changed */
+const byDay = new Map();
+
+for (const [project, targets] of Object.entries(PROJECTS)) {
+  let counted = 0;
+  for (const target of targets) {
+    for await (const { mtime } of walk(path.join(ROOT, target))) {
+      // Local time, so a file saved at 23:30 counts on that day
+      if (mtime.getFullYear() !== YEAR || mtime.getMonth() + 1 !== MONTH) continue;
+      const day = mtime.getDate();
+      if (!byDay.has(day)) byDay.set(day, new Map());
+      const projects = byDay.get(day);
+      projects.set(project, (projects.get(project) ?? 0) + 1);
+      counted++;
+    }
+  }
+  console.log(`${project}: ${counted} files changed in ${YEAR}-${String(MONTH).padStart(2, "0")}`);
+}
+
+// The last day with data: today while the month runs, the month's last day once it is over
+const now = new Date();
+const inMonth = now.getFullYear() === YEAR && now.getMonth() + 1 === MONTH;
+const afterMonth = now > new Date(YEAR, MONTH, 0, 23, 59, 59);
+const updated = inMonth ? now.getDate() : afterMonth ? DAYS_IN_MONTH : 0;
+const monthName = new Date(YEAR, MONTH - 1, 1).toLocaleDateString("en-GB", { month: "long" });
+
+const days = [...byDay.keys()].sort((a, b) => a - b);
+const entries = days.map((day) => {
+  // Most files first, so the tooltip leads with the day's main project
+  const updates = [...byDay.get(day)].sort((a, b) => b[1] - a[1]);
+  const items = updates.map(([project, files]) => `{ project: ${JSON.stringify(project)}, files: ${files} }`);
+  return items.length === 1
+    ? `  ${day}: [${items[0]}],`
+    : `  ${day}: [\n${items.map((item) => `    ${item},`).join("\n")}\n  ],`;
+});
+
+const source = `/**
+ * Which projects RV7 updated on each day of ${monthName} ${YEAR}, and how many of their files changed.
+ *
+ * Written by scripts/update-activity.mjs (npm run activity) on ${now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}; edit the script, not this file.
+ * Read from each file's last-modified date, so a file changed on two days counts only on the later one.
+ * Build output and dependencies are left out; the script lists which folders make up each project.
+ */
+
+export type ProjectUpdate = { project: string; files: number };
+
+/** The last day with data; the days after it are still ahead */
+export const ACTIVITY_UPDATED = ${updated};
+export const DAYS_IN_MONTH = ${DAYS_IN_MONTH};
+
+export const DECEMBER_ACTIVITY: Record<number, ProjectUpdate[]> = {
+${entries.join("\n")}
+};
+`;
+
+await writeFile(OUTPUT, source, "utf8");
+console.log(`\nWrote ${path.relative(ROOT, OUTPUT)}: ${days.length} active days up to ${updated} ${monthName}, in ${((Date.now() - started) / 1000).toFixed(1)}s`);

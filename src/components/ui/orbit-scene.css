@@ -1,0 +1,110 @@
+/*
+ * The stage is a point at the bottom centre of the scene; everything is placed from there in the template's
+ * 1440px units and scaled together by --os-s (set from the scene's size).
+ */
+.os { position: relative; width: 100%; overflow: hidden; color: #111; --os-k: 1.25; }
+.os-stage { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; transform: scale(var(--os-s, 1)); line-height: normal; }
+.os-stage * { box-sizing: border-box; }
+
+/* The person inside the ring of cards */
+.os-world { position: absolute; left: -720px; top: -981px; width: 1440px; height: 981px; perspective: 1980px; perspective-origin: 907px 747px; transform: scale(var(--os-k)); transform-origin: 50% 100%; pointer-events: none; }
+.os-world-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+.os-person { position: absolute; left: 462px; top: 379px; width: 552px; height: 603px; max-width: none; transform: translateZ(0); animation: os-person 1.5s cubic-bezier(.2,.8,.2,1) .1s both; }
+/* Low enough that the cards pass below the eyes; the tallest just touch the smile */
+.os-ring { position: absolute; left: 729px; top: 822px; transform-style: preserve-3d; animation: os-ring 1.8s cubic-bezier(.2,.8,.2,1) .3s both; }
+.os-tilt { position: absolute; transform-style: preserve-3d; transform: rotateX(15.7deg) rotateZ(-2.8deg); }
+.os-spin, .os-panel { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.os-path { position: absolute; left: -342px; top: -342px; width: 684px; height: 684px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(30,30,30,.15); clip-path: inset(0 0 50% 0); transform: translateY(-52px) rotateX(90deg); animation: os-fade 1.2s ease .5s both; }
+.os-strip { position: absolute; overflow: hidden; animation: os-fade 1.2s ease .5s both; }
+.os-strip > div { position: absolute; top: 0; border-radius: 14px; overflow: hidden; }
+.os-glass { background: linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1); box-shadow: inset 0 0 0 1px #fff, inset 0 -14px 24px rgba(0,0,0,.04); }
+.os-tile { background: #ccc center/cover no-repeat; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+/* Seen from behind, a card is plain */
+.os-back .os-strip > div { background: #ebebe9 !important; box-shadow: none; }
+.os-content { position: absolute; inset: 0; transition: opacity .35s; }
+.os-back .os-content { opacity: 0; }
+.os-content i { position: absolute; left: 20px; top: 50%; width: 27px; height: 27px; margin-top: -13.5px; border-radius: 8px; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.55); }
+.os-content svg { width: 13px; height: 13px; }
+.os-logo { display: grid; place-items: center; }
+.os-logo svg { width: auto; height: 46%; }
+.os-content b, .os-content small { position: absolute; left: 58px; white-space: nowrap; }
+.os-content b { top: calc(50% - 21px); font-size: 19.5px; line-height: 20px; font-weight: 500; letter-spacing: -.02em; color: #191919; }
+.os-content small { top: calc(50% + 4px); font-size: 10.4px; color: #6b6a67; }
+
+/* Lines from the floating cards to the ring */
+.os-lines { position: absolute; left: -720px; top: -981px; width: 1440px; height: 981px; overflow: visible; pointer-events: none; }
+.os-lines path { fill: none; stroke: #cfcdc8; stroke-width: 1.1; stroke-dasharray: 240; animation: os-draw 1.3s cubic-bezier(.5,0,.2,1) 1.1s both; }
+.os-lines .os-pulse { stroke: #8f8d88; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 26 600; animation: os-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.2s infinite both; }
+.os-lines .os-pulse:last-child { animation-delay: 4s; }
+
+/* Floating cards */
+.os-card { position: absolute; border-radius: 24px; background: #fdfdfc; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.035), 0 22px 40px -22px rgba(40,35,25,.28); }
+.os-float { position: absolute; inset: 0; padding: 29px 0 0 30px; }
+.os-card-l { left: -610px; top: -717px; width: 201px; height: 197px; rotate: -6deg; animation: os-pop-l 1.1s cubic-bezier(.2,1.25,.35,1) .65s both; }
+.os-card-r { left: 417px; top: -675px; width: 187px; height: 185px; rotate: 8deg; animation: os-pop-r 1.1s cubic-bezier(.2,1.25,.35,1) .8s both; }
+.os-card-l .os-float { animation: os-float 6s ease-in-out 1.8s infinite; }
+.os-card-r .os-float { padding: 26px 0 0 26px; animation: os-float 6.8s ease-in-out 2.2s infinite; }
+.os-title { margin-top: 20px; font-size: 17.5px; line-height: 20.5px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.os-text { margin-top: 5px; font-size: 13.5px; line-height: 17px; color: #6f6e6b; white-space: nowrap; }
+.os-wave { display: flex; align-items: center; justify-content: center; gap: 2.4px; width: 33px; height: 33px; border-radius: 50%; background: #f0efec; }
+.os-wave b { width: 2px; height: 5px; border-radius: 2px; background: #151515; animation: os-eq 1.2s ease-in-out -.2s infinite; }
+.os-wave b:nth-child(2), .os-wave b:nth-child(4) { height: 11px; animation-delay: -.5s; }
+.os-wave b:nth-child(3) { height: 16px; animation-delay: -.1s; }
+.os-avatars { display: flex; height: 33px; }
+.os-avatars > * { width: 30px; height: 30px; border-radius: 50%; margin-right: -8px; box-shadow: 0 0 0 2px #fdfdfc; filter: grayscale(.25); }
+.os-avatars span { display: grid; place-items: center; background: #fff; font-size: 17px; font-weight: 300; box-shadow: 0 4px 12px -4px rgba(0,0,0,.18), 0 0 0 2px #fdfdfc; }
+
+/* Logos as app icons beside the head */
+.os-app { position: absolute; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 22px 34px -18px rgba(40,35,25,.45); }
+.os-app svg { width: 54%; height: 54%; }
+.os-app-claude { left: -318px; top: -650px; rotate: 7deg; color: #faf9f5; background: #d97757; animation: os-badge .9s cubic-bezier(.2,1.3,.4,1) .9s both, os-float 5.6s ease-in-out 2s infinite; }
+.os-app-claude svg { animation: os-turn 26s linear infinite; }
+.os-app-anthropic { left: 236px; top: -742px; width: 76px; height: 76px; rotate: -8deg; color: #faf9f5; background: #141413; animation: os-badge .9s cubic-bezier(.2,1.3,.4,1) 1.05s both, os-float 6.4s ease-in-out 2.4s infinite; }
+
+/* The Claude Code mascot walks along the top edge of the left card */
+.os-mascot { position: absolute; left: 16px; bottom: 100%; width: 72px; animation: os-walk 11s linear 1.8s infinite; }
+.os-mascot svg { display: block; width: 100%; }
+.os-mascot .os-leg { animation: os-step .44s steps(1) infinite; }
+.os-mascot .os-leg + .os-leg { animation-delay: -.22s; }
+.os-mascot .os-eyes { transform-box: fill-box; transform-origin: center; animation: os-blink 3.4s steps(1) infinite; }
+
+/* The turning badge and the small star */
+.os-badge { position: absolute; left: 545px; top: -795px; width: 90px; height: 90px; animation: os-badge .9s cubic-bezier(.2,1.3,.4,1) .6s both; }
+.os-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.os-badge .os-badge-text { animation: os-turn 22s linear infinite; }
+.os-badge text { font-size: 8.6px; font-weight: 600; fill: #232323; }
+.os-badge .os-star { inset: 30.5px; width: 29px; height: 29px; }
+.os-star { animation: os-twinkle 4s ease-in-out 1.6s infinite; }
+.os-corner-star { position: absolute; left: 551px; top: -150px; width: 22px; height: 24px; }
+
+/* Tall screens: the ring fills the width and the cards sit above the head */
+.os-tall { --os-k: 1.2; }
+.os-tall .os-lines, .os-tall .os-corner-star { display: none; }
+.os-tall .os-card { scale: 1.75; }
+.os-tall .os-card-l { left: -300px; top: -1240px; }
+.os-tall .os-card-r { left: 100px; top: -1010px; }
+.os-tall .os-app { scale: 1.4; }
+.os-tall .os-app-claude { left: -310px; top: -890px; }
+.os-tall .os-app-anthropic { left: -145px; top: -850px; }
+.os-tall .os-badge { left: 160px; top: -1290px; scale: 1.6; }
+
+@keyframes os-person { from { opacity: 0; transform: translateY(70px) scale(.96); } to { opacity: 1; transform: translateZ(0); } }
+@keyframes os-ring { from { transform: translateY(60px) scale(.72); } to { transform: none; } }
+@keyframes os-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes os-pop-l { from { opacity: 0; transform: rotate(-10deg) translate(-30px,20px) scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes os-pop-r { from { opacity: 0; transform: rotate(10deg) translate(30px,20px) scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes os-float { 50% { transform: translateY(-8px) rotate(-1.2deg); } }
+@keyframes os-draw { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+@keyframes os-pulse { 0% { stroke-dashoffset: 26; opacity: 0; } 8%, 55% { opacity: 1; } 70%, 100% { stroke-dashoffset: -330; opacity: 0; } }
+@keyframes os-badge { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes os-walk { 0%, 8% { transform: none; } 46%, 58% { transform: translateX(97px); } 96%, 100% { transform: none; } }
+@keyframes os-step { 50% { transform: translateY(-1px); } }
+@keyframes os-blink { 92% { transform: scaleY(.2); } 97% { transform: none; } }
+@keyframes os-turn { to { transform: rotate(360deg); } }
+@keyframes os-twinkle { 50% { transform: scale(.78) rotate(45deg); } }
+@keyframes os-eq { 50% { transform: scaleY(.45); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .os *, .os { animation: none !important; transition: none !important; }
+  .os-lines .os-pulse { display: none; }
+}
