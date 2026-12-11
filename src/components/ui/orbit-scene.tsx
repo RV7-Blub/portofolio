@@ -15,6 +15,8 @@ import tileM from "@/assets/journey/tile-m.webp";
 import tileN from "@/assets/journey/tile-n.webp";
 // RV7 putting on the university jacket at the welcome ceremony, cropped 2:1 to fit its card, kept in colour
 import tileAlmamater from "@/assets/journey/tile-almamater.webp";
+// Logo of Universitas Negeri Padang, RV7's university
+import unpLogo from "@/assets/journey/logo-unp.webp";
 import { AnthropicLogo, CLAUDE_ORANGE, ClaudeCodeMascot, ClaudeLogo } from "./claude-logos";
 import "./orbit-scene.css";
 
@@ -27,6 +29,10 @@ type Face =
 /** Where a card sits on the ring: angle and width in degrees, height offset and height in px */
 type Panel = { angle: number; arc: number; y: number; height: number; face: Face };
 
+function UnpLogo() {
+  return <img src={unpLogo} width={320} height={320} alt="" />;
+}
+
 const PANELS: Panel[] = [
   { angle: -18.1, arc: 33.5, y: -34.3, height: 84.2, face: { kind: "card", icon: "#e2fc94,#acdf40", title: "Focus", text: "Deep work, bigger results.", photo: tileH } },
   { angle: -4.9, arc: 29.2, y: 102, height: 74.5, face: { kind: "card", icon: "#d2c3ff,#9c84f4", title: "Ideas", text: "Capture everything." } },
@@ -34,6 +40,7 @@ const PANELS: Panel[] = [
   { angle: -41.5, arc: 29.6, y: 86.4, height: 89.7, face: { kind: "tile", src: tileAlmamater, position: "50% 50%" } },
   { angle: 44.3, arc: 29, y: 157.6, height: 75.6, face: { kind: "tile", src: tileN, position: "70% 100%" } },
   { angle: -103.8, arc: 24, y: -30, height: 92, face: { kind: "card", icon: "#b9d4ff,#5e8ff0", title: "Notes", text: "Jot it down." } },
+  { angle: 80, arc: 20, y: 58, height: 86, face: { kind: "logo", Logo: UnpLogo, color: "#1d3f9a", background: "#fffdf7" } },
   { angle: 112.6, arc: 20.8, y: -22, height: 90, face: { kind: "logo", Logo: AnthropicLogo, color: "#faf9f5", background: "#141413" } },
   { angle: -105.2, arc: 21, y: 90.9, height: 73, face: { kind: "tile", src: tileH } },
   { angle: -127.3, arc: 16, y: 72.5, height: 78, face: { kind: "logo", Logo: ClaudeLogo, color: "#faf9f5", background: CLAUDE_ORANGE } },
@@ -184,6 +191,19 @@ export function OrbitScene({ ringSeconds = 46, className = "" }: OrbitSceneProps
 
   return (
     <div ref={rootRef} aria-hidden className={`os ${className}`}>
+      {/* Behind everything: warm glows in the accent and UNP's gold and blue, a dot grid, orbit rings and the page's name */}
+      <div className="os-bg">
+        <i className="os-glow os-glow-a" />
+        <i className="os-glow os-glow-b" />
+        <i className="os-glow os-glow-c" />
+        <div className="os-dots" />
+        <div className="os-orbits">
+          <span /><span /><span />
+        </div>
+        <p className="os-word">Journey</p>
+        <div className="os-grain" />
+      </div>
+
       <div className="os-stage">
         <svg className="os-lines" viewBox="0 0 1440 981">
           <path d="M219 446C219 490 250 515 345 520" />
@@ -239,6 +259,14 @@ export function OrbitScene({ ringSeconds = 46, className = "" }: OrbitSceneProps
         </div>
         <div className="os-app os-app-anthropic">
           <AnthropicLogo />
+        </div>
+
+        {/* RV7's university, as a seal with its name on a tag below */}
+        <div className="os-unp">
+          <div className="os-unp-seal">
+            <img src={unpLogo} width={320} height={320} alt="" />
+          </div>
+          <span className="os-unp-tag">Universitas Negeri Padang</span>
         </div>
 
         <div className="os-badge">

@@ -5,6 +5,8 @@
 
 import { BackgroundPaths } from "@/components/ui/background-paths";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
+// RV7 in a suit framing the viewer with his fingers, cut out from its black background and turned black and white
+import portraitSuit from "@/assets/about-portrait-bw.png";
 
 const PROJECTS = [
   {
@@ -66,8 +68,16 @@ export default function AboutPage() {
     <section aria-labelledby="about-title" className="text-ink font-sans">
       {/* Behind the whole page, menu included; it stays in view while the page scrolls */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="sticky top-0 h-svh">
+        <div className="sticky top-0 h-svh overflow-hidden">
           <BackgroundPaths className="opacity-70" />
+          {/* RV7 as a faint figure on the right, fading out at the bottom, so the text over him stays easy to read */}
+          <img
+            src={portraitSuit}
+            width={569}
+            height={1157}
+            alt=""
+            className="absolute right-[-6vw] bottom-0 h-[88svh] w-auto max-w-none opacity-[0.16] mix-blend-multiply [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:right-[2vw] sm:opacity-[0.2] lg:right-[6vw] lg:h-[94svh]"
+          />
         </div>
       </div>
 
