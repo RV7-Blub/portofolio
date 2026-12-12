@@ -9,7 +9,7 @@ import ProjectActivityChart from "@/components/project-activity-chart";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 
 const STATS = [
-  { value: "4", label: "Projects built", detail: "DormWise, Smart Store, a four-way traffic light and Kosku" },
+  { value: "5", label: "Projects built", detail: "DormWise, Smart Store, a four-way traffic light, Kosku and Posyandu Portal (in progress)" },
   { value: "3", label: "Courses so far", detail: "Digital Systems, Fundamentals and Algorithms" },
   { value: "2", label: "Essays", detail: "On absolute non-existence, and on Mutualistic Cosmology" },
   { value: "1", label: "First place", detail: "Videography at Branch Talent Arena, 2026" },

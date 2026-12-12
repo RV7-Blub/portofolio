@@ -28,6 +28,7 @@ const PROJECTS = {
   "Smart Store": ["smart-store"],
   Kosku: ["belanti-putri", "belanti-putri.zip"],
   "Traffic light": ["Project", "Laporan_Lampu_Lalu_Lintas_4_Arah.docx"],
+  Posyandu: ["Posyandu Web Fix", "Posyandu Web Fix.zip", "Posyandu Web Fix (update 11 Des 2026).zip"],
   "This portfolio": ["portofolio"],
 };
 

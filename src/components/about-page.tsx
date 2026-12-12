@@ -29,6 +29,11 @@ const PROJECTS = [
     context: "Personal project",
     text: "A web app that runs a friend's boarding house: rooms, rent, payments and receipts, with large type for an owner over 50.",
   },
+  {
+    name: "Posyandu Portal",
+    context: "Fundamentals, in progress",
+    text: "A web portal for a community health post: toddler records, growth charts against WHO standards, immunisations and monthly reports. Rebuilt from a C program.",
+  },
 ];
 
 const CLAIMS = [
