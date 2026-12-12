@@ -126,7 +126,7 @@ export interface EliasProps {
   /** Navbar links: the first group sits left of the wordmark, the second to its right. Default: none */
   navLinks?: { left: EliasNavItem[]; right: EliasNavItem[] }
   /** The navbar's call-to-action button. Default: not shown */
-  navCta?: { label: string; href: string }
+  navCta?: { label: string; href?: string; onClick?: () => void }
   /** The status note at the navbar's left edge (label and detail). Default: not shown */
   navStatus?: { label: string; detail: string }
   /** The two giant name lines: the first in the accent colour, the second in ink. Leave last empty for one short, larger word. Default: empty */
@@ -194,7 +194,7 @@ const MEDIA = {
 interface EliasContextValue {
   BRAND: { name: string; href: string }
   NAV_LINKS: { left: EliasNavItem[]; right: EliasNavItem[] }
-  NAV_CTA: { label: string; href: string } | undefined
+  NAV_CTA: { label: string; href?: string; onClick?: () => void } | undefined
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   INTRO: { roles: string[]; headline: string[]; description: string }
@@ -912,7 +912,7 @@ const HeroNavbar = () => {
           animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
         >
-          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
+          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} onClick={NAV_CTA.onClick} icon='up-right' />}
         </m.div>
       </nav>
     </header>

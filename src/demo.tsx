@@ -1,9 +1,10 @@
-import { useLayoutEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState } from 'react'
 import Elias from '@/components/ui/elias-author-hero'
 import type { EliasProps } from '@/components/ui/elias-author-hero'
 import AboutPage from '@/components/about-page'
 import JourneyPage from '@/components/journey-page'
 import StatsPage from '@/components/stats-page'
+import ContactDialog from '@/components/contact-dialog'
 import { usePage } from '@/hooks/use-page'
 import type { Page } from '@/hooks/use-page'
 import MonospaceBarChart from '@/components/ui/monospace-bar-chart'
@@ -99,6 +100,8 @@ const isCapture = () => typeof window !== 'undefined' && /[?&]capture=1/.test(wi
 export default function Demo() {
   const [capture] = useState(isCapture)
   const page = usePage()
+  const [contactOpen, setContactOpen] = useState(false)
+  const closeContact = useCallback(() => setContactOpen(false), [])
 
   // Each page starts at its top and names the browser tab
   useLayoutEffect(() => {
@@ -122,7 +125,7 @@ export default function Demo() {
             { label: 'Journey', href: '#journey', active: page === 'journey' }
           ]
         }}
-        navCta={{ label: 'Contact', href: '#contact' }}
+        navCta={{ label: 'Contact', onClick: () => setContactOpen(true) }}
         name={{ first: 'RV7', last: '' }}
         intro={{
           roles: ['Student'],
@@ -154,6 +157,7 @@ export default function Demo() {
         ]}
         page={page === 'about' ? <AboutPage /> : page === 'stats' ? <StatsPage /> : page === 'journey' ? <JourneyPage /> : undefined}
       />
+      <ContactDialog open={contactOpen} onClose={closeContact} />
     </>
   )
 }
