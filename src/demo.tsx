@@ -151,9 +151,7 @@ export default function Demo() {
           counter: 'Letter'
         }}
         socialLinks={[
-          { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-          { label: 'Twitter', href: 'https://x.com' },
-          { label: 'Instagram', href: 'https://www.instagram.com' }
+          { label: 'Instagram', href: 'https://www.instagram.com/rv7_blublu' }
         ]}
         page={page === 'about' ? <AboutPage /> : page === 'stats' ? <StatsPage /> : page === 'journey' ? <JourneyPage /> : undefined}
       />
