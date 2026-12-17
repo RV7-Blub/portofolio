@@ -10,6 +10,21 @@ import portraitSuit from "@/assets/about-portrait-bw.png";
 
 const PROJECTS = [
   {
+    name: "Route",
+    context: "Fundamentals",
+    text: "A 3D globe of the world in motion: live flights, live ships and the weather, searchable by country or shipping company.",
+  },
+  {
+    name: "Handtracking",
+    context: "Fundamentals",
+    text: "A Python app that follows hands through a webcam. Pinch and open your fingers to draw shapes in the air, from a triangle to a spinning tesseract.",
+  },
+  {
+    name: "ParkPintar",
+    context: "Fundamentals",
+    text: "A parking system with an entry gate, an exit gate and an admin dashboard, covering tickets, payments and free spaces.",
+  },
+  {
     name: "DormWise",
     context: "Fundamentals",
     text: "A monthly money manager for students in boarding houses: spending, budget, supplies and reports. Built in C, then again for the web.",
@@ -111,7 +126,7 @@ export default function AboutPage() {
               The student
             </Reveal>
             <Reveal as="p" delay={0.1} className="text-muted-foreground mt-4 max-w-[34ch] text-base leading-relaxed">
-              My courses so far are Digital Systems, Fundamentals and Algorithms. These are the things I have built.
+              My courses so far are Digital Systems, Fundamentals, Algorithms and Statistics. These are the things I have built.
             </Reveal>
           </div>
 

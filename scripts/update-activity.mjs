@@ -29,11 +29,14 @@ const PROJECTS = {
   Kosku: ["belanti-putri", "belanti-putri.zip"],
   "Traffic light": ["Project", "Laporan_Lampu_Lalu_Lintas_4_Arah.docx"],
   Posyandu: ["Posyandu Web Fix", "Posyandu Web Fix.zip", "Posyandu Web Fix (update 11 Des 2026).zip"],
+  Route: ["route"],
+  Handtracking: ["handtracking"],
+  ParkPintar: ["smart-parking"],
   "This portfolio": ["portofolio"],
 };
 
 // Folders never walked: dependencies, build output, version control, editor state
-const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".next", ".git", ".cache", ".turbo", ".vercel", ".claude", "coverage"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".next", ".git", ".cache", ".turbo", ".vercel", ".claude", "coverage", "__pycache__"]);
 // Files that change on their own or would count the script itself
 const SKIP_FILES = [/\.tsbuildinfo$/, /december-activity\.ts$/];
 
