@@ -6,41 +6,32 @@ import {
 } from "@/components/ui/monospace-bar-chart-utils/recharts-chart";
 import { Bar, BarChart, Rectangle, XAxis } from "recharts";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useState } from "react";
 
-// Placeholder data: the template's pattern, scaled down to 5-10
-const chartData = [
-  { month: "January", desktop: 6 },
-  { month: "February", desktop: 9 },
-  { month: "March", desktop: 7 },
-  { month: "April", desktop: 8 },
-  { month: "May", desktop: 6 },
-  { month: "June", desktop: 9 },
-  { month: "July", desktop: 6 },
-  { month: "August", desktop: 10 },
-  { month: "September", desktop: 8 },
-  { month: "October", desktop: 7 },
-  { month: "November", desktop: 9 },
-  { month: "December", desktop: 5 },
-  { month: "January", desktop: 6 },
-  { month: "February", desktop: 9 },
-  { month: "March", desktop: 7 },
-  { month: "April", desktop: 8 },
-  { month: "May", desktop: 6 },
-  { month: "June", desktop: 9 },
-  { month: "July", desktop: 6 },
-  { month: "August", desktop: 10 },
-  { month: "September", desktop: 8 },
-  { month: "October", desktop: 7 },
-  { month: "November", desktop: 9 },
-  { month: "December", desktop: 5 },
-];
+import { DECEMBER_ACTIVITY } from "@/data/december-activity";
+
+// Real data: files changed per project in December, from src/data/december-activity.ts (npm run activity)
+const totals = new Map<string, number>();
+for (const updates of Object.values(DECEMBER_ACTIVITY)) {
+  for (const { project, files } of updates) totals.set(project, (totals.get(project) ?? 0) + files);
+}
+// Most files first, so the eye lands on the main project
+const chartData = [...totals]
+  .map(([project, desktop]) => ({ project, desktop }))
+  .sort((a, b) => b.desktop - a.desktop);
 
 // Read from the data, so the header always matches the bars
-const topMonth = chartData.reduce((top, item) => (item.desktop > top.desktop ? item : top)).month;
+const topProject = chartData[0]?.project ?? "None yet";
+
+// Short tick labels: two letters per project, e.g. "Kosku" -> "Ko", "Voxel Builder" -> "VB"
+const shortName = (name: string) => {
+  const words = name.split(" ");
+  return words.length > 1 ? words.map((w) => w[0]).join("").slice(0, 2).toUpperCase() : name.slice(0, 2);
+};
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "Files",
     colors: {
       light: ["#171412"],
       dark: ["#fafafa"],
@@ -48,38 +39,51 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilMonospaceBarChart({ title = "Interactive chart" }: { title?: string }) {
+export function EvilMonospaceBarChart({ title = "Files changed in December" }: { title?: string }) {
+  // The hovered bar's project takes over the header, since the axis only fits two letters
+  const [hovered, setHovered] = useState<number | null>(null);
+  const shown = hovered !== null ? chartData[hovered] : undefined;
+
   return (
     <div className="@container flex h-full flex-col p-4">
       <h2 className="text-primary mb-3 font-mono text-sm leading-none">{title}</h2>
       <div className="flex flex-row justify-between">
         <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground font-mono text-[11px]">{"[↑] Top Month"}</span>
-          <span className="text-primary font-mono text-2xl leading-none tracking-tighter">{topMonth}</span>
+          <span className="text-muted-foreground font-mono text-[11px]">{shown ? `[→] ${shown.desktop} files` : "[↑] Most worked on"}</span>
+          <span className="text-primary font-mono text-2xl leading-none tracking-tighter">{shown?.project ?? topProject}</span>
         </div>
         <div className="hidden flex-col justify-end gap-1 @min-[350px]:flex">
           <span className="text-muted-foreground font-mono text-[10px] leading-none">
             {"// X: "}
-            <span className="text-primary">MONTHS</span>
+            <span className="text-primary">PROJECTS</span>
           </span>
           <span className="text-muted-foreground font-mono text-[10px] leading-none">
             {"// Y: "}
-            <span className="text-primary">VALUE</span>
+            <span className="text-primary">FILES</span>
           </span>
         </div>
       </div>
       <hr className="border-border my-3 border-t border-dashed" />
       <ChartContainer config={chartConfig}>
         {/* The top margin leaves room for the value above the tallest bar */}
-        <BarChart accessibilityLayer data={chartData} margin={{ top: 18, right: 0, bottom: 0, left: 0 }}>
+        <BarChart
+          accessibilityLayer
+          data={chartData}
+          margin={{ top: 18, right: 0, bottom: 0, left: 0 }}
+          onMouseMove={(state) => {
+            const index = Number(state?.activeTooltipIndex);
+            setHovered(Number.isInteger(index) && chartData[index] ? index : null);
+          }}
+          onMouseLeave={() => setHovered(null)}
+        >
           <XAxis
-            dataKey="month"
+            dataKey="project"
             height={26}
             interval="equidistantPreserveStart"
             tickLine={false}
             tickMargin={8}
             axisLine={false}
-            tickFormatter={(value) => value.slice(0, 3)}
+            tickFormatter={shortName}
           />
           {Object.keys(chartConfig).map((key) => (
             <Bar

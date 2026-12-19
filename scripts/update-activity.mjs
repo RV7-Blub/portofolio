@@ -32,6 +32,12 @@ const PROJECTS = {
   Route: ["route"],
   Handtracking: ["handtracking"],
   ParkPintar: ["smart-parking"],
+  "Voxel Builder": ["voxel-builder"],
+  // Only its own code: the folder also holds logs that change whenever the HUD runs
+  "Second Brain HUD": ["second-brain-hud/index.html", "second-brain-hud/live.js", "second-brain-hud/peluncur.js", "second-brain-hud/raphael.html", "second-brain-hud/server.js"],
+  "SMAN 13 Merangin": ["sman-13-merangin"],
+  "Kas Organisasi": ["laporan-kas-organisasi", "TA_INF620046_KelompokE_KasOrganisasi (1).zip"],
+  Statistics: ["Laporan_Statistik_Uji_T_Regresi_ANOVA.docx", "Laporan_Statistik_Uji_T_Regresi_ANOVA.pdf", "regresi1.xlsx", "regresi1_anova.xlsx", "screenshot_anova_excel.png"],
   "This portfolio": ["portofolio"],
 };
 

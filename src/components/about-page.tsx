@@ -20,6 +20,16 @@ const PROJECTS = [
     text: "A Python app that follows hands through a webcam. Pinch and open your fingers to draw shapes in the air, from a triangle to a spinning tesseract.",
   },
   {
+    name: "Voxel Builder",
+    context: "Fundamentals",
+    text: "Build 3D blocks with your bare hands through a webcam. The blocks float over the camera image as glowing wireframes, drawn with my own perspective maths instead of a 3D engine.",
+  },
+  {
+    name: "Second Brain HUD",
+    context: "Fundamentals",
+    text: "A sci-fi dashboard in a single HTML file: a hundred threads of light pouring into one core, a spinning neuron graph and panels that never stop moving, all drawn on canvas.",
+  },
+  {
     name: "ParkPintar",
     context: "Fundamentals",
     text: "A parking system with an entry gate, an exit gate and an admin dashboard, covering tickets, payments and free spaces.",
@@ -35,9 +45,24 @@ const PROJECTS = [
     text: "A checkout app for small shops. Every sale updates the stock, the revenue and the gross profit.",
   },
   {
+    name: "Kas Organisasi",
+    context: "Fundamentals, group final project",
+    text: "A C console app for a campus organisation's dues and cash book, with search, sorting, statistics and exported reports.",
+  },
+  {
+    name: "SMAN 13 Merangin website",
+    context: "Fundamentals",
+    text: "A website design for a high school in Jambi that puts its students' achievements first, with rising podiums, swinging medals and a dot for every student.",
+  },
+  {
     name: "Four-way traffic light",
     context: "Digital Systems, group project",
     text: "A controller for a four-way junction made from logic gates, with a state machine and a timer, simulated in Multisim.",
+  },
+  {
+    name: "Content and loading time",
+    context: "Statistics",
+    text: "Does more content make a page load slower? A regression and ANOVA in Excel, with a paired t-test in R. It does: R² of 0.99.",
   },
   {
     name: "Kosku",
