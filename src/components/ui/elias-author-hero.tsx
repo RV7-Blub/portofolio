@@ -14,6 +14,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import CircuitBackground from '@/components/ui/circuit-background'
 import type { PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
@@ -282,8 +283,8 @@ const reveal = (reduceMotion: boolean | null, delay: number, duration = 1): Tran
 
 
 /**
- * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from navy ink through a
- * slate grey (so the coat keeps its texture) and the accent blue to the page colour. ea-ink-outline keeps
+ * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness through soft light blues only
+ * (#3c5fa8 to #eff5ff), so the spotlight tints the photo gently instead of turning it into hard ink. ea-ink-outline keeps
  * only a 2px band inside each letter's silhouette.
  */
 const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
@@ -295,9 +296,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.043 0.14 0.122 0.969' />
-          <feFuncG type='table' tableValues='0.102 0.19 0.357 0.973' />
-          <feFuncB type='table' tableValues='0.2 0.29 1 0.98' />
+          <feFuncR type='table' tableValues='0.235 0.4 0.643 0.937' />
+          <feFuncG type='table' tableValues='0.373 0.533 0.757 0.961' />
+          <feFuncB type='table' tableValues='0.659 0.8 0.969 1' />
         </feComponentTransfer>
       </filter>
 
@@ -1737,11 +1738,15 @@ const HeroSection = () => {
       ref={sectionRef}
       id='top'
       aria-label={`${NAME.first} ${NAME.last}`.trim()}
-      className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative', cursorActive && 'ea-has-cursor', !NAME.last && 'ea-single', BOOKS.length === 0 && !ASIDE && 'ea-no-book')}
+      className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative isolate', cursorActive && 'ea-has-cursor', !NAME.last && 'ea-single', BOOKS.length === 0 && !ASIDE && 'ea-no-book')}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
       <AuthorInkFilters />
+      {/* The circuit board behind everything; it fades towards the middle so the name and portrait stay clear */}
+      <div aria-hidden className='pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_62%_58%_at_42%_46%,rgb(0_0_0/0.35),#000_78%)]'>
+        <CircuitBackground />
+      </div>
       {cursorActive && <InkCursor />}
       {!prefersReduced && !skipSplash && <InkSplash onOpen={handleSplashOpen} />}
 
@@ -1849,6 +1854,10 @@ const PageShell = ({ children }: { children: ReactNode }) => {
   return (
     <div className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative isolate', cursorActive && 'ea-has-cursor')}>
       <AuthorInkFilters />
+      {/* The circuit board behind everything; it fades towards the middle so the name and portrait stay clear */}
+      <div aria-hidden className='pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_62%_58%_at_42%_46%,rgb(0_0_0/0.35),#000_78%)]'>
+        <CircuitBackground />
+      </div>
       {cursorActive && <InkCursor />}
       <HeroNavbar />
       {children}
