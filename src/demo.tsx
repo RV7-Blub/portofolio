@@ -52,7 +52,7 @@ const BOOKS: NonNullable< EliasProps['books'] > = [
     coverLines: ['A more', 'inten-', 'tional', 'life'],
     topics: ['Ideas', 'Behavior', 'Life'],
     art: 'sunrise',
-    colors: { cover: '#f8dccb', type: '#171412', spine: '#ff9f80' },
+    colors: { cover: '#f8dccb', type: '#0b1a33', spine: '#ff9f80' },
     chapter: 'Chapter one',
     chapterTitle: 'The quiet hours',
     text: 'The quiet hours are where we decide who we become. Not in the meetings we fill, but in the unclaimed minutes between them, when no one is asking anything of us at all.'
@@ -63,7 +63,7 @@ const BOOKS: NonNullable< EliasProps['books'] > = [
     coverLines: ['Deep', 'work,', 'light', 'life'],
     topics: ['Work', 'Focus', 'Craft'],
     art: 'lamp',
-    colors: { cover: '#d3e3d2', type: '#171412', spine: '#8fb59a' },
+    colors: { cover: '#d3e3d2', type: '#0b1a33', spine: '#8fb59a' },
     chapter: 'Chapter one',
     chapterTitle: 'Busy is not useful',
     text: 'Most of what fills a working day is motion, not progress. The work that matters rarely shouts; it waits for a quiet hour and a single, unbroken thought.'
@@ -74,7 +74,7 @@ const BOOKS: NonNullable< EliasProps['books'] > = [
     coverLines: ['Notes', 'on being', 'here'],
     topics: ['Attention', 'Presence', 'Habit'],
     art: 'path',
-    colors: { cover: '#e2daf0', type: '#171412', spine: '#b4a6d8' },
+    colors: { cover: '#e2daf0', type: '#0b1a33', spine: '#b4a6d8' },
     chapter: 'Chapter one',
     chapterTitle: 'The long walk home',
     text: 'Attention is the rarest form of generosity. To give it, we have to put something down first: the phone, the plan, the small need to be somewhere else.'
@@ -85,7 +85,7 @@ const BOOKS: NonNullable< EliasProps['books'] > = [
     coverLines: ['Small', 'days,', 'long', 'life'],
     topics: ['Time', 'Habit', 'Meaning'],
     art: 'days',
-    colors: { cover: '#d3e6f1', type: '#171412', spine: '#a3c8de' },
+    colors: { cover: '#d3e6f1', type: '#0b1a33', spine: '#a3c8de' },
     chapter: 'Chapter one',
     chapterTitle: 'One honest page',
     text: 'A life is made of ordinary days. Change what one of them holds, one honest page, one slow meal, one call returned, and the years begin to follow.'

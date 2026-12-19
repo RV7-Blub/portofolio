@@ -9,7 +9,8 @@ import ProjectActivityChart from "@/components/project-activity-chart";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 
 const STATS = [
-  { value: "13", label: "Projects built", detail: "Route, Handtracking, Voxel Builder, Second Brain HUD, ParkPintar, DormWise, Smart Store, Kas Organisasi, a school website, a four-way traffic light, a statistics study, Kosku and Posyandu Portal (in progress)" },
+  { value: "14", label: "Projects built", detail: "Dapur Senja, Route, Handtracking, Voxel Builder, Second Brain HUD, ParkPintar, DormWise, Smart Store, Kas Organisasi, a school website, a four-way traffic light, a statistics study, Kosku and Posyandu Portal (in progress)" },
+  { value: "10", label: "GitHub repositories", detail: "Eight public and two private, for the projects that live on the web" },
   { value: "4", label: "Courses so far", detail: "Digital Systems, Fundamentals, Algorithms and Statistics" },
   { value: "2", label: "Essays", detail: "On absolute non-existence, and on Mutualistic Cosmology" },
   { value: "1", label: "First place", detail: "Videography at Branch Talent Arena, 2026" },
@@ -36,7 +37,7 @@ export default function StatsPage() {
           )}
 
           {/* Darkens the lower half so the title and line read clearly over the flow */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/85 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/90 to-transparent" />
 
           {/* Sits over the flow so the site's own cursor keeps tracking here (an iframe would swallow it) */}
           <div className="relative flex h-full flex-col justify-between p-6 sm:p-8 lg:p-12">
@@ -62,7 +63,7 @@ export default function StatsPage() {
       <div className={`${WRAP} py-16 lg:py-24`}>
         {/* The top rule is drawn in, then the numbers rise one after another */}
         <Reveal kind="rule" className="bg-border h-px" />
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-5">
           {STATS.map((stat, index) => (
             <Reveal
               as="li"
@@ -70,7 +71,7 @@ export default function StatsPage() {
               delay={0.15 + index * 0.08}
               className="border-border border-b py-8 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
             >
-              <p className="font-display text-[clamp(4rem,9vw,7.5rem)] leading-none font-black tracking-[-0.03em]">
+              <p className="font-display text-accent text-[clamp(4rem,9vw,7.5rem)] leading-none font-black tracking-[-0.03em] [text-shadow:0_0.06em_0.25em_rgb(31_91_255/0.25)]">
                 {stat.value}
               </p>
               <h2 className="mt-4 text-xl leading-snug font-medium">{stat.label}</h2>

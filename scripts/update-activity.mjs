@@ -38,6 +38,7 @@ const PROJECTS = {
   "SMAN 13 Merangin": ["sman-13-merangin"],
   "Kas Organisasi": ["laporan-kas-organisasi", "TA_INF620046_KelompokE_KasOrganisasi (1).zip"],
   Statistics: ["Laporan_Statistik_Uji_T_Regresi_ANOVA.docx", "Laporan_Statistik_Uji_T_Regresi_ANOVA.pdf", "regresi1.xlsx", "regresi1_anova.xlsx", "screenshot_anova_excel.png"],
+  "Dapur Senja": ["dapur-senja"],
   "This portfolio": ["portofolio"],
 };
 

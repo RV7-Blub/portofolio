@@ -2,15 +2,17 @@
 
 /* shadcn-style tokens, matched to the hero's ink and paper */
 :root {
-  --page: #f6f4f0;
-  --ink: #171412;
-  --accent: #ff4829;
+  --page: #f7f8fa;
+  --ink: #0b1a33;
+  --accent: #1f5bff;
   /* The accent, darkened for chart bars: 3:1 or more on the page */
-  --accent-deep: #c53a1c;
-  --on-ink: #b8afa6;
-  --primary: #171412;
-  --muted-foreground: #6b6561;
-  --border: #cfc6b8;
+  --accent-deep: #1546d6;
+  /* The accent lifted for ink panels, where the plain one sinks into the navy */
+  --accent-bright: #5b8cff;
+  --on-ink: #a9b8d2;
+  --primary: #0b1a33;
+  --muted-foreground: #56657e;
+  --border: #d6dae2;
 }
 
 @theme inline {
@@ -18,6 +20,7 @@
   --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
+  --color-accent-bright: var(--accent-bright);
   --color-on-ink: var(--on-ink);
   --color-primary: var(--primary);
   --color-muted-foreground: var(--muted-foreground);

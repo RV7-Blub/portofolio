@@ -33,7 +33,7 @@ const chartConfig = {
   desktop: {
     label: "Files",
     colors: {
-      light: ["#171412"],
+      light: ["#0b1a33"],
       dark: ["#fafafa"],
     },
   },

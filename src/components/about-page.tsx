@@ -9,71 +9,20 @@ import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 import portraitSuit from "@/assets/about-portrait-bw.png";
 
 const PROJECTS = [
-  {
-    name: "Route",
-    context: "Fundamentals",
-    text: "A 3D globe of the world in motion: live flights, live ships and the weather, searchable by country or shipping company.",
-  },
-  {
-    name: "Handtracking",
-    context: "Fundamentals",
-    text: "A Python app that follows hands through a webcam. Pinch and open your fingers to draw shapes in the air, from a triangle to a spinning tesseract.",
-  },
-  {
-    name: "Voxel Builder",
-    context: "Fundamentals",
-    text: "Build 3D blocks with your bare hands through a webcam. The blocks float over the camera image as glowing wireframes, drawn with my own perspective maths instead of a 3D engine.",
-  },
-  {
-    name: "Second Brain HUD",
-    context: "Fundamentals",
-    text: "A sci-fi dashboard in a single HTML file: a hundred threads of light pouring into one core, a spinning neuron graph and panels that never stop moving, all drawn on canvas.",
-  },
-  {
-    name: "ParkPintar",
-    context: "Fundamentals",
-    text: "A parking system with an entry gate, an exit gate and an admin dashboard, covering tickets, payments and free spaces.",
-  },
-  {
-    name: "DormWise",
-    context: "Fundamentals",
-    text: "A monthly money manager for students in boarding houses: spending, budget, supplies and reports. Built in C, then again for the web.",
-  },
-  {
-    name: "Smart Store",
-    context: "Fundamentals",
-    text: "A checkout app for small shops. Every sale updates the stock, the revenue and the gross profit.",
-  },
-  {
-    name: "Kas Organisasi",
-    context: "Fundamentals, group final project",
-    text: "A C console app for a campus organisation's dues and cash book, with search, sorting, statistics and exported reports.",
-  },
-  {
-    name: "SMAN 13 Merangin website",
-    context: "Fundamentals",
-    text: "A website design for a high school in Jambi that puts its students' achievements first, with rising podiums, swinging medals and a dot for every student.",
-  },
-  {
-    name: "Four-way traffic light",
-    context: "Digital Systems, group project",
-    text: "A controller for a four-way junction made from logic gates, with a state machine and a timer, simulated in Multisim.",
-  },
-  {
-    name: "Content and loading time",
-    context: "Statistics",
-    text: "Does more content make a page load slower? A regression and ANOVA in Excel, with a paired t-test in R. It does: R² of 0.99.",
-  },
-  {
-    name: "Kosku",
-    context: "Personal project",
-    text: "A web app that runs a friend's boarding house: rooms, rent, payments and receipts, with large type for an owner over 50.",
-  },
-  {
-    name: "Posyandu Portal",
-    context: "Fundamentals, in progress",
-    text: "A web portal for a community health post: toddler records, growth charts against WHO standards, immunisations and monthly reports. Rebuilt from a C program.",
-  },
+  { name: "Dapur Senja", context: "Fundamentals", text: "A restaurant shop with cart, QRIS checkout, order tracking and an admin dashboard." },
+  { name: "Route", context: "Fundamentals", text: "A 3D globe of live flights, ships and weather." },
+  { name: "Handtracking", context: "Fundamentals", text: "Pinch the air in front of a webcam to draw shapes, up to a spinning tesseract." },
+  { name: "Voxel Builder", context: "Fundamentals", text: "Build glowing 3D blocks with your bare hands, no 3D engine." },
+  { name: "Second Brain HUD", context: "Fundamentals", text: "A sci-fi dashboard drawn on canvas, in one HTML file." },
+  { name: "ParkPintar", context: "Fundamentals", text: "Parking gates and an admin dashboard for tickets, payments and spaces." },
+  { name: "DormWise", context: "Fundamentals", text: "A student's monthly money manager, in C and on the web." },
+  { name: "Smart Store", context: "Fundamentals", text: "A shop checkout that updates stock, revenue and profit with every sale." },
+  { name: "Kas Organisasi", context: "Fundamentals · group", text: "A C app for an organisation's dues and cash book." },
+  { name: "SMAN 13 Merangin", context: "Fundamentals", text: "A high school website that puts students' achievements first." },
+  { name: "Four-way traffic light", context: "Digital Systems · group", text: "A junction controller from logic gates, simulated in Multisim." },
+  { name: "Content and loading time", context: "Statistics", text: "Regression, ANOVA and a t-test: more content, slower pages (R² 0.99)." },
+  { name: "Kosku", context: "Personal", text: "Runs a friend's boarding house: rooms, rent and receipts." },
+  { name: "Posyandu Portal", context: "Fundamentals · in progress", text: "Toddler records and growth charts against WHO standards." },
 ];
 
 const CLAIMS = [
@@ -158,19 +107,18 @@ export default function AboutPage() {
           {/* The top rule is drawn in, then the projects rise one after another */}
           <div className="lg:col-span-2">
             <Reveal kind="rule" className="bg-border h-px" />
-            <ul>
+            {/* Cards instead of a long list, so the whole set fits in a screen or two */}
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {PROJECTS.map((project, index) => (
                 <Reveal
                   as="li"
                   key={project.name}
-                  delay={0.15 + index * 0.08}
-                  className="border-border grid gap-x-8 gap-y-2 border-b py-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                  delay={0.1 + (index % 6) * 0.05}
+                  className="group border-border bg-page/70 hover:border-accent rounded-2xl border p-4 backdrop-blur-[2px] transition-[border-color,box-shadow] duration-200 hover:shadow-[0_10px_30px_-12px_rgb(31_91_255/0.45)]"
                 >
-                  <div>
-                    <h3 className="text-xl leading-snug font-medium">{project.name}</h3>
-                    <p className="text-muted-foreground mt-1 text-sm">{project.context}</p>
-                  </div>
-                  <p className="max-w-[56ch] text-base leading-relaxed">{project.text}</p>
+                  <p className="text-accent font-mono text-[11px] tracking-[0.14em] uppercase">{project.context}</p>
+                  <h3 className="mt-2 text-lg leading-snug font-medium">{project.name}</h3>
+                  <p className="text-muted-foreground mt-1 text-[15px] leading-relaxed">{project.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -186,7 +134,7 @@ export default function AboutPage() {
             kind="written"
             className="font-display text-[clamp(2.4rem,8.1vw,7.5rem)] leading-[0.98] font-black tracking-[-0.03em]"
           >
-            <span className="text-accent">Structure</span> has no alternative;{" "}
+            <span className="text-accent-bright [text-shadow:0_0_0.4em_rgb(91_140_255/0.45)]">Structure</span> has no alternative;{" "}
             <span className="inline-block [filter:url(#ea-ink-outline)]">stuff may.</span>
           </Reveal>
 

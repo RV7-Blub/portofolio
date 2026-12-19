@@ -282,8 +282,8 @@ const reveal = (reduceMotion: boolean | null, delay: number, duration = 1): Tran
 
 
 /**
- * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from ink through a warm
- * dark grey (so the coat keeps its texture) and the accent orange to the page colour. ea-ink-outline keeps
+ * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from navy ink through a
+ * slate grey (so the coat keeps its texture) and the accent blue to the page colour. ea-ink-outline keeps
  * only a 2px band inside each letter's silhouette.
  */
 const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
@@ -295,9 +295,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.25 1 0.965' />
-          <feFuncG type='table' tableValues='0.078 0.215 0.282 0.957' />
-          <feFuncB type='table' tableValues='0.071 0.195 0.161 0.941' />
+          <feFuncR type='table' tableValues='0.043 0.14 0.122 0.969' />
+          <feFuncG type='table' tableValues='0.102 0.19 0.357 0.973' />
+          <feFuncB type='table' tableValues='0.2 0.29 1 0.98' />
         </feComponentTransfer>
       </filter>
 
@@ -1865,11 +1865,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
-  --color-ea-paper: #efe9df;
+  --color-ea-page: #f7f8fa;
+  --color-ea-accent: #1f5bff;
+  --color-ea-ink: #0b1a33;
+  --color-ea-muted: #5f6e87;
+  --color-ea-paper: #eceef2;
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -2169,7 +2169,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid rgb(23 20 18 / 0.4);
+  border: 1px solid rgb(11 26 51 / 0.4);
   border-radius: 999px;
   color: var(--color-ea-ink);
   font-size: 12.5px;
@@ -2350,6 +2350,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   margin-left: -0.039em;
 }
 
+/* The spotlight: the blue name glows off the paper, so the accent reads as light rather than just colour */
+.ea-layer-base .ea-name-first {
+  filter: drop-shadow(0 0.04em 0.12em rgb(31 91 255 / 0.32)) drop-shadow(0 0 0.35em rgb(31 91 255 / 0.18));
+}
+
 .ea-name-last {
   align-self: flex-end;
   font-size: 22.3cqw;
@@ -2472,8 +2477,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-letter-sheet {
   padding: 24px 22px 18px;
   border-radius: 4px;
-  background: #fbf9f5;
-  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
+  background: #fbfbfc;
+  box-shadow: 0 18px 40px -18px rgb(11 26 51 / 0.45);
 }
 
 .ea-letter-eyebrow {
@@ -2617,10 +2622,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   width: min(100%, 320px);
   aspect-ratio: 1.62;
   border-radius: 6px;
-  background: #e6dccb;
+  background: #dbe3ef;
   box-shadow:
-    0 22px 40px -22px rgb(23 20 18 / 0.55),
-    0 2px 6px -2px rgb(23 20 18 / 0.18);
+    0 22px 40px -22px rgb(11 26 51 / 0.55),
+    0 2px 6px -2px rgb(11 26 51 / 0.18);
   container-type: inline-size;
   perspective: 900px;
 }
@@ -2635,16 +2640,16 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 86%;
   border-radius: 3px;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
+    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(11 26 51 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
       no-repeat,
-    #fbf9f5;
-  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
+    #fbfbfc;
+  box-shadow: 0 2px 6px rgb(11 26 51 / 0.15);
 }
 
 .ea-envelope-side {
   inset: 0;
   border-radius: 6px;
-  background: #ece3d4;
+  background: #e1e8f2;
 }
 
 .ea-envelope-left {
@@ -2658,7 +2663,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-envelope-bottom {
   inset: 0;
   border-radius: 6px;
-  background: #f4eee4;
+  background: #edf1f7;
   clip-path: polygon(0 100%, 50% 47%, 100% 100%);
 }
 
@@ -2666,7 +2671,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-envelope-flap {
   inset: 0 0 auto;
   height: 60%;
-  filter: drop-shadow(0 3px 3px rgb(23 20 18 / 0.18));
+  filter: drop-shadow(0 3px 3px rgb(11 26 51 / 0.18));
   transform-origin: top center;
 }
 
@@ -2674,7 +2679,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: absolute;
   inset: 0;
   border-radius: 6px 6px 0 0;
-  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
+  background: linear-gradient(to bottom, #cdd8e8, #d6dfec);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -2688,11 +2693,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   aspect-ratio: 1;
   margin: -8.5cqw 0 0 -8.5cqw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
+  background: radial-gradient(circle at 35% 30%, #6a93ff, var(--color-ea-accent) 55%, #1a3fb0);
   box-shadow:
-    0 3px 6px rgb(23 20 18 / 0.3),
+    0 3px 6px rgb(11 26 51 / 0.3),
     inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
-  color: rgb(246 244 240 / 0.9);
+  color: rgb(247 248 250 / 0.9);
   font-size: 7.5cqw;
   font-weight: 900;
   line-height: 1;
@@ -3197,7 +3202,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   width: 46cqh;
   height: 7cqh;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(23 20 18 / 0.35), transparent);
+  background: radial-gradient(closest-side, rgb(11 26 51 / 0.35), transparent);
   filter: blur(4px);
 }
 
@@ -3218,7 +3223,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: block;
   inset: 0;
   border-radius: 2px 5px 5px 2px;
-  background: color-mix(in srgb, var(--ea-cover, #171412) 78%, black);
+  background: color-mix(in srgb, var(--ea-cover, #0b1a33) 78%, black);
   transform: translateZ(calc(var(--ea-book-depth) / -2));
 }
 
@@ -3229,7 +3234,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   right: 0;
   width: var(--ea-book-depth);
   height: 96%;
-  background: repeating-linear-gradient(to right, #f3eee6 0 1.5px, #ddd5c8 1.5px 2.5px);
+  background: repeating-linear-gradient(to right, #eef2f8 0 1.5px, #d3dbe7 1.5px 2.5px);
   transform: translateX(50%) rotateY(90deg);
 }
 
@@ -3262,7 +3267,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   justify-content: center;
   gap: 2.5cqh;
   padding: 0 10% 0 14%;
-  background: linear-gradient(to right, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
+  background: linear-gradient(to right, rgb(11 26 51 / 0.12), transparent 14%), #fbfbfc;
   transform: translateZ(calc(var(--ea-book-depth) / 2 - 2px));
 }
 
@@ -3275,7 +3280,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-page-text {
-  color: #2a2522;
+  color: #1b2a44;
   font-size: 3.8cqh;
   line-height: 1.5;
 }
@@ -3329,7 +3334,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   gap: 2.5cqh;
   padding: 0 12%;
   border-radius: 5px 2px 2px 5px;
-  background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
+  background: linear-gradient(to left, rgb(11 26 51 / 0.12), transparent 14%), #fbfbfc;
   transform: rotateY(180deg);
 }
 

@@ -69,13 +69,13 @@ export default function ContactDialog({ open, onClose }: ContactDialogProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: reduce ? 0 : 0.2 }}
         >
-          <div aria-hidden className='absolute inset-0 bg-[#171412]/40 backdrop-blur-[2px]' onClick={onClose} />
+          <div aria-hidden className='absolute inset-0 bg-[#0b1a33]/40 backdrop-blur-[2px]' onClick={onClose} />
 
           <motion.div
             role='dialog'
             aria-modal='true'
             aria-labelledby='contact-title'
-            className='relative w-full max-w-[400px] rounded-[28px] border border-[#171412]/15 bg-[#f6f4f0] p-6 text-[#171412] shadow-[0_24px_60px_-20px_rgb(23_20_18/0.45)] sm:p-7'
+            className='relative w-full max-w-[400px] rounded-[28px] border border-[#0b1a33]/15 bg-[#f7f8fa] p-6 text-[#0b1a33] shadow-[0_24px_60px_-20px_rgb(11_26_51/0.45)] sm:p-7'
             style={{ fontFamily: "'Figtree', ui-sans-serif, system-ui, sans-serif" }}
             initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -84,7 +84,7 @@ export default function ContactDialog({ open, onClose }: ContactDialogProps) {
           >
             <div className='mb-5 flex items-start justify-between gap-4'>
               <div>
-                <p className='text-[12px] uppercase tracking-[0.12em] text-[#77716e]' style={{ fontFamily: "'IBM Plex Mono', ui-monospace, monospace" }}>
+                <p className='text-[12px] uppercase tracking-[0.12em] text-[#5f6e87]' style={{ fontFamily: "'IBM Plex Mono', ui-monospace, monospace" }}>
                   Contact
                 </p>
                 <h2 id='contact-title' className='mt-1 text-[26px] font-black leading-tight tracking-tight' style={{ fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }}>
@@ -96,7 +96,7 @@ export default function ContactDialog({ open, onClose }: ContactDialogProps) {
                 type='button'
                 onClick={onClose}
                 aria-label='Tutup'
-                className='grid size-9 shrink-0 place-items-center rounded-full border border-[#171412]/20 transition-colors hover:bg-[#171412] hover:text-[#f6f4f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4829]'
+                className='grid size-9 shrink-0 place-items-center rounded-full border border-[#0b1a33]/20 transition-colors hover:bg-[#0b1a33] hover:text-[#f7f8fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f5bff]'
               >
                 <XIcon className='size-4' strokeWidth={2} />
               </button>
@@ -113,13 +113,13 @@ export default function ContactDialog({ open, onClose }: ContactDialogProps) {
                   <a
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className='group flex items-center gap-3.5 rounded-2xl border border-[#171412]/12 bg-[#efe9df]/60 p-3 pr-4 transition-colors hover:border-[#171412] hover:bg-[#171412] hover:text-[#f6f4f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4829]'
+                    className='group flex items-center gap-3.5 rounded-2xl border border-[#0b1a33]/12 bg-[#eceef2]/60 p-3 pr-4 transition-colors hover:border-[#0b1a33] hover:bg-[#0b1a33] hover:text-[#f7f8fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f5bff]'
                   >
-                    <span className='grid size-10 shrink-0 place-items-center rounded-full bg-[#ff4829] text-[#f6f4f0]'>
+                    <span className='grid size-10 shrink-0 place-items-center rounded-full bg-[#1f5bff] text-[#f7f8fa]'>
                       <Icon className='size-[18px]' strokeWidth={2} />
                     </span>
                     <span className='min-w-0 flex-1'>
-                      <span className='block text-[12px] text-[#77716e] transition-colors group-hover:text-[#f6f4f0]/70'>{label}</span>
+                      <span className='block text-[12px] text-[#5f6e87] transition-colors group-hover:text-[#f7f8fa]/70'>{label}</span>
                       <span className='block truncate text-[15px] font-medium'>{value}</span>
                     </span>
                     <ArrowUpRightIcon className='size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5' strokeWidth={2} />
