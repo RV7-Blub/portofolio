@@ -10,12 +10,12 @@ import { useState } from "react";
 
 import { DECEMBER_ACTIVITY } from "@/data/december-activity";
 
-// Real data: files changed per project in December, from src/data/december-activity.ts (npm run activity)
+// Real data: days each project was worked on in December (files would let one big game flatten the rest), from src/data/december-activity.ts (npm run activity)
 const totals = new Map<string, number>();
 for (const updates of Object.values(DECEMBER_ACTIVITY)) {
-  for (const { project, files } of updates) totals.set(project, (totals.get(project) ?? 0) + files);
+  for (const { project } of updates) totals.set(project, (totals.get(project) ?? 0) + 1);
 }
-// Most files first, so the eye lands on the main project
+// Most days first, so the eye lands on the main project
 const chartData = [...totals]
   .map(([project, desktop]) => ({ project, desktop }))
   .sort((a, b) => b.desktop - a.desktop);
@@ -31,7 +31,7 @@ const shortName = (name: string) => {
 
 const chartConfig = {
   desktop: {
-    label: "Files",
+    label: "Days",
     colors: {
       light: ["#0b1a33"],
       dark: ["#fafafa"],
@@ -39,7 +39,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilMonospaceBarChart({ title = "Files changed in December" }: { title?: string }) {
+export function EvilMonospaceBarChart({ title = "Days worked on in December" }: { title?: string }) {
   // The hovered bar's project takes over the header, since the axis only fits two letters
   const [hovered, setHovered] = useState<number | null>(null);
   const shown = hovered !== null ? chartData[hovered] : undefined;
@@ -49,7 +49,7 @@ export function EvilMonospaceBarChart({ title = "Files changed in December" }: {
       <h2 className="text-primary mb-3 font-mono text-sm leading-none">{title}</h2>
       <div className="flex flex-row justify-between">
         <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground font-mono text-[11px]">{shown ? `[→] ${shown.desktop} files` : "[↑] Most worked on"}</span>
+          <span className="text-muted-foreground font-mono text-[11px]">{shown ? `[→] ${shown.desktop} ${shown.desktop === 1 ? "day" : "days"}` : "[↑] Most worked on"}</span>
           <span className="text-primary font-mono text-2xl leading-none tracking-tighter">{shown?.project ?? topProject}</span>
         </div>
         <div className="hidden flex-col justify-end gap-1 @min-[350px]:flex">
@@ -59,7 +59,7 @@ export function EvilMonospaceBarChart({ title = "Files changed in December" }: {
           </span>
           <span className="text-muted-foreground font-mono text-[10px] leading-none">
             {"// Y: "}
-            <span className="text-primary">FILES</span>
+            <span className="text-primary">DAYS</span>
           </span>
         </div>
       </div>

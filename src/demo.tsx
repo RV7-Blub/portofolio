@@ -139,7 +139,7 @@ export default function Demo() {
           height: 1160,
           alt: 'RV7, in a white polo shirt and clear glasses, smiling with arms crossed'
         }}
-        aside={<MonospaceBarChart title='Files changed in December' />}
+        aside={<MonospaceBarChart title='Days worked on in December' />}
         letter={{
           eyebrow: 'A letter to tomorrow',
           greeting: 'Dear tomorrow,',

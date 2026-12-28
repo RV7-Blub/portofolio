@@ -6,9 +6,11 @@
  *
  * It walks the project folders listed in PROJECTS (inside the "code claude" folder, one level above this
  * site), skips build output and dependencies, and groups every file by the day it was last changed.
- * A file changed on two days only counts on the later one: the disk keeps no history.
+ * The disk keeps no history, so for projects with a repository (REPOS) the files in each day's commits are
+ * added too. A file counts once per project per day, whichever source it came from.
  */
 
+import { execFileSync } from "node:child_process";
 import { opendir, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -39,13 +41,33 @@ const PROJECTS = {
   "Kas Organisasi": ["laporan-kas-organisasi", "TA_INF620046_KelompokE_KasOrganisasi (1).zip"],
   Statistics: ["Laporan_Statistik_Uji_T_Regresi_ANOVA.docx", "Laporan_Statistik_Uji_T_Regresi_ANOVA.pdf", "regresi1.xlsx", "regresi1_anova.xlsx", "screenshot_anova_excel.png"],
   "Dapur Senja": ["dapur-senja"],
+  Cyberworld: ["cyberworld"],
+  Miselium: ["Mycelium"],
+  "RV Mart 3D": ["toko-retail-3d"],
   "This portfolio": ["portofolio"],
 };
 
-// Folders never walked: dependencies, build output, version control, editor state
-const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".next", ".git", ".cache", ".turbo", ".vercel", ".claude", "coverage", "__pycache__"]);
-// Files that change on their own or would count the script itself
-const SKIP_FILES = [/\.tsbuildinfo$/, /december-activity\.ts$/];
+// Project name -> its Git repository, relative to ROOT. Projects without one count from file dates alone.
+const REPOS = {
+  DormWise: "proyek-baru",
+  "Smart Store": "smart-store",
+  Kosku: "belanti-putri",
+  Posyandu: "Posyandu Web Fix/Posyandu Web Fix/posyandu_web",
+  Route: "route",
+  Handtracking: "handtracking",
+  ParkPintar: "smart-parking",
+  "Voxel Builder": "voxel-builder",
+  "Second Brain HUD": "second-brain-hud",
+  "Dapur Senja": "dapur-senja",
+  Cyberworld: "cyberworld",
+  Miselium: "Mycelium",
+  "This portfolio": "portofolio",
+};
+
+// Folders never walked: dependencies, build output, version control, editor state, backup copies
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".next", ".git", ".cache", ".turbo", ".vercel", ".claude", "coverage", "__pycache__", ".godot", "addons", "cadangan"]);
+// Files that change on their own (.import and .uid are written by Godot) or would count the script itself
+const SKIP_FILES = [/\.tsbuildinfo$/, /december-activity\.ts$/, /\.import$/, /\.uid$/];
 
 /** Every file under a folder (or the path itself if it is a file), skipping SKIP_DIRS */
 async function* walk(target) {
@@ -57,7 +79,7 @@ async function* walk(target) {
     return;
   }
   if (info.isFile()) {
-    yield { file: target, mtime: info.mtime };
+    yield { file: target, date: info.mtime };
     return;
   }
   for await (const entry of await opendir(target)) {
@@ -66,7 +88,7 @@ async function* walk(target) {
       if (!SKIP_DIRS.has(entry.name)) yield* walk(full);
     } else if (entry.isFile() && !SKIP_FILES.some((re) => re.test(entry.name))) {
       try {
-        yield { file: full, mtime: (await stat(full)).mtime };
+        yield { file: full, date: (await stat(full)).mtime };
       } catch {
         // A file removed while walking: nothing to count
       }
@@ -74,24 +96,46 @@ async function* walk(target) {
   }
 }
 
+/** Every file in every commit of a repository, with the day it was committed; the skip lists apply here too */
+function* committed(repo) {
+  const log = execFileSync(
+    "git",
+    ["-c", "core.quotepath=off", "log", "--no-merges", "--name-only", "--format=%x00%aI"],
+    { cwd: repo, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
+  );
+  for (const commit of log.split("\0").slice(1)) {
+    const [when, ...names] = commit.split("\n").filter(Boolean);
+    for (const name of names) {
+      const parts = name.split("/");
+      if (parts.slice(0, -1).some((dir) => SKIP_DIRS.has(dir)) || SKIP_FILES.some((re) => re.test(name))) continue;
+      yield { file: path.join(repo, name), date: new Date(when) };
+    }
+  }
+}
+
 const started = Date.now();
-/** day -> project -> files changed */
+/** day -> project -> the files changed */
 const byDay = new Map();
 
 for (const [project, targets] of Object.entries(PROJECTS)) {
-  let counted = 0;
+  const changed = new Set();
+  const count = ({ file, date }) => {
+    // Local time, so a file saved at 23:30 counts on that day
+    if (date.getFullYear() !== YEAR || date.getMonth() + 1 !== MONTH) return;
+    const day = date.getDate();
+    if (!byDay.has(day)) byDay.set(day, new Map());
+    const projects = byDay.get(day);
+    if (!projects.has(project)) projects.set(project, new Set());
+    projects.get(project).add(file);
+    changed.add(file);
+  };
   for (const target of targets) {
-    for await (const { mtime } of walk(path.join(ROOT, target))) {
-      // Local time, so a file saved at 23:30 counts on that day
-      if (mtime.getFullYear() !== YEAR || mtime.getMonth() + 1 !== MONTH) continue;
-      const day = mtime.getDate();
-      if (!byDay.has(day)) byDay.set(day, new Map());
-      const projects = byDay.get(day);
-      projects.set(project, (projects.get(project) ?? 0) + 1);
-      counted++;
-    }
+    for await (const entry of walk(path.join(ROOT, target))) count(entry);
   }
-  console.log(`${project}: ${counted} files changed in ${YEAR}-${String(MONTH).padStart(2, "0")}`);
+  if (REPOS[project]) {
+    for (const entry of committed(path.join(ROOT, REPOS[project]))) count(entry);
+  }
+  console.log(`${project}: ${changed.size} files changed in ${YEAR}-${String(MONTH).padStart(2, "0")}`);
 }
 
 // The last day with data: today while the month runs, the month's last day once it is over
@@ -104,7 +148,7 @@ const monthName = new Date(YEAR, MONTH - 1, 1).toLocaleDateString("en-GB", { mon
 const days = [...byDay.keys()].sort((a, b) => a - b);
 const entries = days.map((day) => {
   // Most files first, so the tooltip leads with the day's main project
-  const updates = [...byDay.get(day)].sort((a, b) => b[1] - a[1]);
+  const updates = [...byDay.get(day)].map(([project, files]) => [project, files.size]).sort((a, b) => b[1] - a[1]);
   const items = updates.map(([project, files]) => `{ project: ${JSON.stringify(project)}, files: ${files} }`);
   return items.length === 1
     ? `  ${day}: [${items[0]}],`
@@ -115,7 +159,7 @@ const source = `/**
  * Which projects RV7 updated on each day of ${monthName} ${YEAR}, and how many of their files changed.
  *
  * Written by scripts/update-activity.mjs (npm run activity) on ${now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}; edit the script, not this file.
- * Read from each file's last-modified date, so a file changed on two days counts only on the later one.
+ * Read from each file's last-modified date and from each project's Git commits.
  * Build output and dependencies are left out; the script lists which folders make up each project.
  */
 

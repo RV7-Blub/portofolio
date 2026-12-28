@@ -24,4 +24,4 @@ npm run dev
 npm run activity
 ```
 
-Script `scripts/update-activity.mjs` membaca tanggal terakhir file diubah di folder-folder proyek (satu tingkat di atas folder ini), lalu menulis ulang `src/data/december-activity.ts`. Daftar folder untuk tiap proyek ada di bagian `PROJECTS` dalam script itu.
+Script `scripts/update-activity.mjs` membaca tanggal terakhir file diubah di folder-folder proyek (satu tingkat di atas folder ini) ditambah riwayat commit Git tiap proyek, lalu menulis ulang `src/data/december-activity.ts`. Daftar folder untuk tiap proyek ada di bagian `PROJECTS`, dan repo-nya di `REPOS`, dalam script itu.

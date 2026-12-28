@@ -167,8 +167,8 @@ export default function ProjectActivityChart() {
       </div>
 
       <figcaption className="text-muted-foreground mt-6 max-w-[64ch] text-sm leading-relaxed">
-        Projects updated each day, 1 to {ACTIVITY_UPDATED} December 2026. Counted from when each file was last changed,
-        so a file edited twice shows only on the later day.
+        Projects updated each day, 1 to {ACTIVITY_UPDATED} December 2026. Counted from file dates and Git commits;
+        for projects without a repository, only a file&rsquo;s last change is known.
       </figcaption>
 
       {/* The same numbers as a table, for screen readers */}
