@@ -9,6 +9,9 @@ import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 import portraitSuit from "@/assets/about-portrait-bw.png";
 
 const PROJECTS = [
+  { name: "Miselium", context: "Fundamentals", text: "A 3D survival game set after a fungal outbreak, made with Godot and Blender." },
+  { name: "Cyberworld", context: "Fundamentals", text: "A pixel RPG where hacking tools are your skills, in plain JavaScript." },
+  { name: "RV Mart 3D", context: "Fundamentals", text: "A minimarket in 3D, with five floor plans to switch between and cut open." },
   { name: "Dapur Senja", context: "Fundamentals", text: "A restaurant shop with cart, QRIS checkout, order tracking and an admin dashboard." },
   { name: "Route", context: "Fundamentals", text: "A 3D globe of live flights, ships and weather." },
   { name: "Handtracking", context: "Fundamentals", text: "Pinch the air in front of a webcam to draw shapes, up to a spinning tesseract." },
