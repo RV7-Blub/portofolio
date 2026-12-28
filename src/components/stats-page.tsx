@@ -5,6 +5,7 @@
 
 import { useReducedMotion } from "motion/react";
 import GatewayFlow from "@/components/ui/gateway-flow";
+import { PageBackground } from "@/components/ui/page-background";
 import ProjectActivityChart from "@/components/project-activity-chart";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 
@@ -23,6 +24,7 @@ export default function StatsPage() {
 
   return (
     <section aria-labelledby="stats-title" className="text-ink font-sans">
+      <PageBackground kind="dots" />
       <div className={`${WRAP} pt-6 lg:pt-10`}>
         {/* The panel opens from the bottom like the hero's portrait, then its words arrive */}
         <Reveal

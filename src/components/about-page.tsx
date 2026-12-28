@@ -3,7 +3,7 @@
  * student number and GitHub links on purpose.
  */
 
-import { BackgroundPaths } from "@/components/ui/background-paths";
+import { PageBackground } from "@/components/ui/page-background";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 // RV7 in a suit framing the viewer with his fingers, cut out from its black background and turned black and white
 import portraitSuit from "@/assets/about-portrait-bw.png";
@@ -64,19 +64,16 @@ export default function AboutPage() {
   return (
     <section aria-labelledby="about-title" className="text-ink font-sans">
       {/* Behind the whole page, menu included; it stays in view while the page scrolls */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          <BackgroundPaths className="opacity-70" />
-          {/* RV7 as a faint figure on the right, fading out at the bottom, so the text over him stays easy to read */}
-          <img
-            src={portraitSuit}
-            width={569}
-            height={1157}
-            alt=""
-            className="absolute right-[-6vw] bottom-0 h-[88svh] w-auto max-w-none opacity-[0.16] mix-blend-multiply [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:right-[2vw] sm:opacity-[0.2] lg:right-[6vw] lg:h-[94svh]"
-          />
-        </div>
-      </div>
+      <PageBackground kind="lines">
+        {/* RV7 as a faint figure on the right, fading out at the bottom, so the text over him stays easy to read */}
+        <img
+          src={portraitSuit}
+          width={569}
+          height={1157}
+          alt=""
+          className="absolute right-[-6vw] bottom-0 h-[88svh] w-auto max-w-none opacity-[0.16] mix-blend-multiply [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:right-[2vw] sm:opacity-[0.2] lg:right-[6vw] lg:h-[94svh]"
+        />
+      </PageBackground>
 
       <div className={`${WRAP} pt-12 pb-20 lg:pt-16 lg:pb-28`}>
         <MaskedTitle
@@ -117,7 +114,7 @@ export default function AboutPage() {
                   as="li"
                   key={project.name}
                   delay={0.1 + (index % 6) * 0.05}
-                  className="group border-border bg-page/70 hover:border-accent rounded-2xl border p-4 backdrop-blur-[2px] transition-[border-color,box-shadow] duration-200 hover:shadow-[0_10px_30px_-12px_rgb(31_91_255/0.45)]"
+                  className="group border-border bg-page hover:border-accent rounded-2xl border p-4 transition-[border-color,box-shadow] duration-200 hover:shadow-[0_10px_30px_-12px_rgb(31_91_255/0.45)]"
                 >
                   <p className="text-accent font-mono text-[11px] tracking-[0.14em] uppercase">{project.context}</p>
                   <h3 className="mt-2 text-lg leading-snug font-medium">{project.name}</h3>

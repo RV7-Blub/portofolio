@@ -14,7 +14,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import CircuitBackground from '@/components/ui/circuit-background'
+import { PageBackground } from '@/components/ui/page-background'
 import type { PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
@@ -1743,10 +1743,7 @@ const HeroSection = () => {
       onPointerLeave={handlePointerLeave}
     >
       <AuthorInkFilters />
-      {/* The circuit board behind everything; it fades towards the middle so the name and portrait stay clear */}
-      <div aria-hidden className='pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_62%_58%_at_42%_46%,rgb(0_0_0/0.35),#000_78%)]'>
-        <CircuitBackground />
-      </div>
+      <PageBackground kind='light' />
       {cursorActive && <InkCursor />}
       {!prefersReduced && !skipSplash && <InkSplash onOpen={handleSplashOpen} />}
 
@@ -1854,10 +1851,7 @@ const PageShell = ({ children }: { children: ReactNode }) => {
   return (
     <div className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative isolate', cursorActive && 'ea-has-cursor')}>
       <AuthorInkFilters />
-      {/* The circuit board behind everything; it fades towards the middle so the name and portrait stay clear */}
-      <div aria-hidden className='pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_62%_58%_at_42%_46%,rgb(0_0_0/0.35),#000_78%)]'>
-        <CircuitBackground />
-      </div>
+      {/* Each page brings its own background */}
       {cursorActive && <InkCursor />}
       <HeroNavbar />
       {children}

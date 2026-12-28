@@ -29,3 +29,13 @@
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
 }
+
+/* Home's background: two pools of light that drift very slowly, still with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .page-light { animation: page-light 40s ease-in-out infinite alternate; }
+  .page-light-b { animation-duration: 52s; animation-direction: alternate-reverse; }
+}
+@keyframes page-light {
+  from { transform: translate3d(-4%, -3%, 0); }
+  to { transform: translate3d(10%, 8%, 0) scale(1.08); }
+}
