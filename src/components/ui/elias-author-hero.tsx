@@ -863,7 +863,7 @@ const HeroNavbar = () => {
   const { left, right } = NAV_LINKS
 
   return (
-    <header className='ea-wrap'>
+    <header className='ea-wrap relative z-[1]'>
       <nav aria-label='Main' className='ea-nav'>
         <a
           href={BRAND.href}
@@ -2833,6 +2833,26 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     );
     mask-image: var(--ea-spot);
     -webkit-mask-image: var(--ea-spot);
+  }
+
+  /**
+   * A mask cuts off everything outside its box, and the blue name's glow reaches past the composition's top and
+   * left edges. A clear border makes the box larger there without moving the letters; the spotlight's centre,
+   * measured from the border's corner, moves along with it.
+   */
+  .ea-layer-name.ea-layer-base {
+    --ea-bleed: 320px;
+    --ea-spot: radial-gradient(
+      circle var(--ea-spot-r, 0px) at calc(var(--ea-spot-x, 0px) + var(--ea-bleed)) calc(var(--ea-spot-y, 0px) + var(--ea-bleed)),
+      transparent calc(var(--ea-spot-r, 0px) - 1px),
+      #000 calc(var(--ea-spot-r, 0px) + 1px)
+    );
+    top: calc(var(--ea-bleed) * -1);
+    left: calc(var(--ea-bleed) * -1);
+    border: 0 solid transparent;
+    border-width: var(--ea-bleed) 0 0 var(--ea-bleed);
+    mask-origin: border-box;
+    -webkit-mask-origin: border-box;
   }
 
   .ea-layer-ink {
