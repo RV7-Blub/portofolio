@@ -24,7 +24,7 @@ const PROJECTS = [
   { name: "SMAN 13 Merangin", context: "Fundamentals", text: "A high school website that puts students' achievements first." },
   { name: "Four-way traffic light", context: "Digital Systems · group", text: "A junction controller from logic gates, simulated in Multisim." },
   { name: "Content and loading time", context: "Statistics", text: "Regression, ANOVA and a t-test: more content, slower pages (R² 0.99)." },
-  { name: "Hermes", context: "Cybersecurity", text: "A terminal recon guide: scans ports, flags weak spots and suggests the next tool." },
+  { name: "Hermes", context: "Cybersecurity", text: "A terminal security checker for my own sites and laptop: finds weak spots and how to fix them." },
   { name: "Kosku", context: "Personal", text: "Runs a friend's boarding house: rooms, rent and receipts." },
   { name: "Posyandu Portal", context: "Fundamentals · in progress", text: "Toddler records and growth charts against WHO standards." },
 ];
