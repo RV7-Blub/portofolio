@@ -94,8 +94,8 @@ export default function StatsPage() {
             Projects in December
           </Reveal>
           <Reveal as="p" delay={0.1} className="text-muted-foreground mt-4 max-w-[34ch] text-base leading-relaxed">
-            How often I worked on my projects this month. Each bar is one day, and its height is how many projects I
-            updated that day.
+            How much I worked on my projects this month. Each bar is one day, and its height is how many files I worked
+            on that day.
           </Reveal>
         </div>
         <Reveal delay={0.15} className="lg:col-span-2">

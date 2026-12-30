@@ -44,10 +44,12 @@ const PROJECTS = {
   Cyberworld: ["cyberworld"],
   Miselium: ["Mycelium"],
   "RV Mart 3D": ["toko-retail-3d"],
+  Hermes: ["hermes_def", "hermes_scan"],
+  "Hologram Hand Tracking": ["hologram-hand-tracking"],
   "This portfolio": ["portofolio"],
 };
 
-// Project name -> its Git repository, relative to ROOT. Projects without one count from file dates alone.
+// Project name -> its Git repository (or repositories), relative to ROOT. Projects without one count from file dates alone.
 const REPOS = {
   DormWise: "proyek-baru",
   "Smart Store": "smart-store",
@@ -61,6 +63,8 @@ const REPOS = {
   "Dapur Senja": "dapur-senja",
   Cyberworld: "cyberworld",
   Miselium: "Mycelium",
+  Hermes: ["hermes_def", "hermes_scan"],
+  "Hologram Hand Tracking": "hologram-hand-tracking",
   "This portfolio": "portofolio",
 };
 
@@ -96,7 +100,7 @@ async function* walk(target) {
   }
 }
 
-/** Every file in every commit of a repository, with the day it was committed; the skip lists apply here too */
+/** Every commit of a repository with its day and files; the skip lists apply to the files here too */
 function* committed(repo) {
   const log = execFileSync(
     "git",
@@ -105,23 +109,28 @@ function* committed(repo) {
   );
   for (const commit of log.split("\0").slice(1)) {
     const [when, ...names] = commit.split("\n").filter(Boolean);
-    for (const name of names) {
+    const files = names.filter((name) => {
       const parts = name.split("/");
-      if (parts.slice(0, -1).some((dir) => SKIP_DIRS.has(dir)) || SKIP_FILES.some((re) => re.test(name))) continue;
-      yield { file: path.join(repo, name), date: new Date(when) };
-    }
+      return !parts.slice(0, -1).some((dir) => SKIP_DIRS.has(dir)) && !SKIP_FILES.some((re) => re.test(name));
+    });
+    yield { date: new Date(when), files: files.map((name) => path.join(repo, name)) };
   }
 }
 
 const started = Date.now();
 /** day -> project -> the files changed */
 const byDay = new Map();
+// Local time, so a file saved at 23:30 counts on that day
+const thisMonth = (date) => date.getFullYear() === YEAR && date.getMonth() + 1 === MONTH;
+// Totals for the month; a file changed or committed many times counts once
+const totals = { filesWorkedOn: 0, filesCommitted: 0, commits: 0 };
 
 for (const [project, targets] of Object.entries(PROJECTS)) {
   const changed = new Set();
+  const inCommits = new Set();
+  let commits = 0;
   const count = ({ file, date }) => {
-    // Local time, so a file saved at 23:30 counts on that day
-    if (date.getFullYear() !== YEAR || date.getMonth() + 1 !== MONTH) return;
+    if (!thisMonth(date)) return;
     const day = date.getDate();
     if (!byDay.has(day)) byDay.set(day, new Map());
     const projects = byDay.get(day);
@@ -132,10 +141,20 @@ for (const [project, targets] of Object.entries(PROJECTS)) {
   for (const target of targets) {
     for await (const entry of walk(path.join(ROOT, target))) count(entry);
   }
-  if (REPOS[project]) {
-    for (const entry of committed(path.join(ROOT, REPOS[project]))) count(entry);
+  for (const repo of [REPOS[project] ?? []].flat()) {
+    for (const { date, files } of committed(path.join(ROOT, repo))) {
+      if (!thisMonth(date)) continue;
+      commits += 1;
+      for (const file of files) {
+        inCommits.add(file);
+        count({ file, date });
+      }
+    }
   }
-  console.log(`${project}: ${changed.size} files changed in ${YEAR}-${String(MONTH).padStart(2, "0")}`);
+  totals.filesWorkedOn += changed.size;
+  totals.filesCommitted += inCommits.size;
+  totals.commits += commits;
+  console.log(`${project}: ${changed.size} files changed, ${inCommits.size} committed in ${commits} commits`);
 }
 
 // The last day with data: today while the month runs, the month's last day once it is over
@@ -168,6 +187,9 @@ export type ProjectUpdate = { project: string; files: number };
 /** The last day with data; the days after it are still ahead */
 export const ACTIVITY_UPDATED = ${updated};
 export const DAYS_IN_MONTH = ${DAYS_IN_MONTH};
+
+/** Totals for the month; a file changed or committed many times counts once, and merges are left out */
+export const MONTH_TOTALS = ${JSON.stringify(totals).replace(/[{,:]/g, "$& ").replace("}", " }").replaceAll('"', "")};
 
 export const DECEMBER_ACTIVITY: Record<number, ProjectUpdate[]> = {
 ${entries.join("\n")}
