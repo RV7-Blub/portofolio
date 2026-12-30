@@ -10,7 +10,7 @@ import ProjectActivityChart from "@/components/project-activity-chart";
 import { MaskedTitle, Reveal } from "@/components/ui/reveal";
 
 const STATS = [
-  { value: "17", label: "Projects built", detail: "Miselium, Cyberworld, RV Mart 3D, Dapur Senja, Route, Handtracking, Voxel Builder, Second Brain HUD, ParkPintar, DormWise, Smart Store, Kas Organisasi, a school website, a four-way traffic light, a statistics study, Kosku and Posyandu Portal (in progress)" },
+  { value: "18", label: "Projects built", detail: "Miselium, Cyberworld, RV Mart 3D, Dapur Senja, Route, Handtracking, Voxel Builder, Second Brain HUD, ParkPintar, DormWise, Smart Store, Kas Organisasi, a school website, a four-way traffic light, a statistics study, Hermes, Kosku and Posyandu Portal (in progress)" },
   { value: "13", label: "GitHub repositories", detail: "Nine public and four private, this portfolio included" },
   { value: "4", label: "Courses so far", detail: "Digital Systems, Fundamentals, Algorithms and Statistics" },
   { value: "2", label: "Essays", detail: "On absolute non-existence, and on Mutualistic Cosmology" },
